@@ -1,0 +1,65 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>일신동 추천 매물 (3룸 · 1억 5천~1억 8천)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f3f4f7;color:#1c1e24;-webkit-text-size-adjust:100%}
+header{background:#fff;padding:14px 18px 10px;border-bottom:1px solid #e3e5ea}
+h1{font-size:21px;margin:0 0 4px;line-height:1.3}.sub{font-size:13.5px;color:#667085;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tab,.chip,.sel{border:1px solid #d5d8df;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:#1c1e24;font-family:inherit}
+.tab.on{background:#1c1e24;color:#fff;border-color:#1c1e24;font-weight:700}.chip.on{background:#e8f1ff;border-color:#4a8cff;color:#1b5fd1;font-weight:700}
+.main{display:flex;height:calc(100vh - 122px);min-height:520px}#map{flex:1.1;min-width:0}.list{flex:1;min-width:420px;max-width:760px;overflow:auto;padding:12px;background:#f3f4f7}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:14px;overflow:hidden;border:2px solid transparent}.card.hl{border-color:#4a8cff}
+.ph{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 8px 0;-webkit-overflow-scrolling:touch}.ph img{height:200px;border-radius:10px;scroll-snap-align:start;flex:0 0 auto;cursor:zoom-in;background:#e9ebf0;min-width:120px;object-fit:cover}
+.nophoto{padding:26px;text-align:center;color:#98a0ae;font-size:14px;background:#f0f2f6;margin:8px;border-radius:10px}
+.body{padding:12px 14px 14px}.l1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.nm{font-size:19px;font-weight:800}.pr{font-size:21px;font-weight:800;color:#d9232d;margin-left:auto}
+.badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:800;color:#fff}.vac{background:#0f9d7a}.rep{background:#e5372e}.st{background:#8a92a1}
+.info{margin-top:6px;font-size:15px;color:#394150;line-height:1.7}.info b{color:#1c1e24}.where{color:#667085;font-size:14px}
+.chips{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.c2{background:#fff3e0;color:#b45309;border-radius:6px;padding:2px 8px;font-size:13px}
+.act{display:flex;gap:8px;margin-top:10px}.act button,.act a{flex:1;text-align:center;border-radius:10px;padding:11px 8px;font-size:15px;font-weight:700;border:1px solid #d5d8df;background:#fff;color:#1c1e24;text-decoration:none;cursor:pointer;font-family:inherit}
+.act .heart.on{background:#ffe8ee;border-color:#ff5c85;color:#d6194f}.act .call{background:#1b5fd1;border-color:#1b5fd1;color:#fff}
+.mk{background:#1c1e24;color:#fff;border-radius:999px;padding:4px 9px;font-weight:800;font-size:13px;white-space:nowrap;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.on{background:#d9232d}
+.foot{font-size:12.5px;color:#8a92a1;padding:6px 6px 90px;line-height:1.6}.empty{padding:40px;text-align:center;color:#8a92a1}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:9999;align-items:center;justify-content:center}#lb img{max-width:96vw;max-height:90vh}#lb .x,#lb .p,#lb .n{position:absolute;color:#fff;font-size:34px;cursor:pointer;padding:14px;user-select:none}.x{top:6px;right:10px}.p{left:6px;top:45%}.n{right:6px;top:45%}#lb .cnt{position:absolute;bottom:14px;color:#fff;font-size:14px}
+.cta{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e5ea;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:900}.cta span{font-size:14px;flex:1}.cta a{background:#1b5fd1;color:#fff;border-radius:10px;padding:11px 18px;font-weight:800;text-decoration:none;font-size:16px}
+@media(max-width:760px){.main{flex-direction:column;height:auto}#map{flex:none;height:36vh;position:sticky;top:0;z-index:5}.list{max-width:none;min-width:0;overflow:visible;padding:10px}.ph img{height:190px}h1{font-size:19px}}
+#fv,#cp{display:none!important}</style></head><body>
+<header><h1>일신동 추천 매물 (3룸 · 1억 5천~1억 8천)</h1><div class="sub">방 3개 · 1억 5천만 원 이상 1억 8천만 원 이하. 집주인이 직접 올린 매물만 골랐어요. 엘리베이터가 있거나, 없더라도 2층 이하인 집입니다.</div>
+<div class="bar"><button class="tab on" id="t0"></button><button class="tab" id="t1"></button><button class="tab" id="t2"></button>
+<select class="sel" id="so"><option value="p">가격 낮은순</option><option value="q">가격 높은순</option><option value="a">넓은 순</option></select><button class="chip" id="fv">관심 매물 <b id="fn">0</b></button><button class="chip" id="cp">관심 매물 복사</button></div></header>
+<div class="main"><div id="map"></div><div class="list" id="list"></div></div>
+<div class="cta"><span>마음에 드는 집이 있으세요? 방문 예약·자세한 상담은 <b>캐치부동산 송동준 부장</b></span><a href="tel:010-4457-0090">전화 010-4457-0090</a></div>
+<div id="lb"><div class="x" onclick="lbx()">✕</div><div class="p" onclick="lbn(-1)">‹</div><img id="lbi"><div class="n" onclick="lbn(1)">›</div><div class="cnt" id="lbc"></div></div>
+<script>
+var D=[{"id":1,"tab":0,"vac":false,"status":"공실 여부 확인 중","dong":"일신동","side":"","name":"그레이스빌","price":17000,"priceTxt":"1억 7,000만","floor":"2층 (5층 건물)","area":57.75,"baths":2,"elev":"N","rep":false,"where":"송내역에서 도보 약 25분","chips":["엘리베이터 없는 2층"],"photos":["https://img.kr.gcp-karroter.net/realty/article/1293376/01M7PK96WRPMHVS9QJRY4HH62G.png?q=82&s=1000x1000&t=inside&service=realty","https://img.kr.gcp-karroter.net/realty/article/1293376/01M7PK97D8VX2R9ZGWT1GF2F1J.png?q=82&s=1000x1000&t=inside&service=realty","https://img.kr.gcp-karroter.net/realty/article/1293376/01M7PK97Z7YFE4D7K5Y56YGFDP.png?q=82&s=1000x1000&t=inside&service=realty","https://img.kr.gcp-karroter.net/realty/article/1293376/01M7PK98QWX422JN7XPXV4K4MQ.png?q=82&s=1000x1000&t=inside&service=realty","https://img.kr.gcp-karroter.net/realty/article/1293376/01M7PK99EFAYH2D08T1ZVTFVXG.png?q=82&s=1000x1000&t=inside&service=realty"],"lat":37.482,"lon":126.743}],CN='캐치부동산 송동준 부장',CT='010-4457-0090',T0='조건에 맞는 매물',T1='조금 다른 조건의 매물',T2='공실은 아니지만 조건이 맞는 매물';
+var tab=0,area='all',sort='p',favOnly=false,fav={},sel=null,mk={};try{fav=JSON.parse(localStorage.getItem('fav:'+document.title)||'{}')}catch(e){}
+function f(n){return n.toLocaleString('en-US')}
+function pyeong(a){return a?Math.round(a/3.3058*10)/10:0}
+var map=L.map('map',{zoomControl:true}).setView([37.4817,126.7429],15);
+L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=ko&x={x}&y={y}&z={z}&apistyle=s.t%3A2%7Cp.v%3Aoff%2Cs.t%3A4%7Cp.v%3Aoff',{subdomains:'0123',maxZoom:20,attribution:'Map data © Google'}).addTo(map);
+var grp=L.layerGroup().addTo(map);
+function rows(){var r=D.filter(function(x){return x.tab===tab&&(area==='all'||x.side===area)&&(!favOnly||fav[x.id])});
+ r.sort(function(a,b){return sort==='p'?a.price-b.price:sort==='q'?b.price-a.price:(b.area||0)-(a.area||0)});return r}
+function card(x){var ph=x.photos.length?'<div class="ph">'+x.photos.map(function(u,i){return '<img loading="lazy" src="'+u+'" onclick="lb('+x.id+','+i+')" onerror="this.style.display=\'none\'">'}).join('')+'</div>':'<div class="nophoto">사진은 상담 시 보내드려요</div>';
+ var bits=[];if(x.floor)bits.push('<b>'+x.floor+'</b>');if(x.area)bits.push('전용 <b>'+x.area+'㎡</b> ('+pyeong(x.area)+'평)');bits.push('방3'+(x.baths!=null?' · 화장실 '+x.baths:''));if(x.elev==='Y')bits.push('엘리베이터 있음');else if(x.elev==='N')bits.push('엘리베이터 없음');
+ return '<div class="card" id="c'+x.id+'" onclick="pick('+x.id+',true)">'+ph+'<div class="body"><div class="l1"><span class="nm">'+x.name+'</span>'+(x.vac?'<span class="badge vac">공실</span>':'<span class="badge st">'+x.status+'</span>')+(x.rep?'<span class="badge rep">올수리</span>':'')+'<span class="pr">'+x.priceTxt+'</span></div><div class="info">'+bits.join(' · ')+'<div class="where">'+x.dong+' · '+x.where+'</div></div>'+(x.chips.length?'<div class="chips">'+x.chips.map(function(c){return '<span class="c2">'+c+'</span>'}).join('')+'</div>':'')+'</div></div>'}
+function draw(){var r=rows(),el=document.getElementById('list');el.innerHTML=r.length?r.map(card).join('')+'<div class="foot">· 가격·공실 여부는 조사 시점(12월 9일) 기준이며 계약 전에 달라질 수 있어요.<br>· 정확한 주소와 호수는 방문 상담 때 안내해 드려요. 지도 위치는 대략적인 위치입니다.</div>':'<div class="empty">조건에 맞는 매물이 없어요</div>';
+ document.getElementById('t0').textContent=T0+' ('+D.filter(function(x){return x.tab===0}).length+')';document.getElementById('t1').textContent=T1+' ('+D.filter(function(x){return x.tab===1}).length+')';document.getElementById('t2').textContent=T2+' ('+D.filter(function(x){return x.tab===2}).length+')';document.getElementById('fn').textContent=Object.keys(fav).length;
+ grp.clearLayers();mk={};var b=[];r.forEach(function(x){var k=x.lat+','+x.lon;(mk[k]=mk[k]||[]).push(x)});
+ Object.keys(mk).forEach(function(k){var a=mk[k],lo=Math.min.apply(null,a.map(function(x){return x.price})),lbl=(lo/10000).toFixed(2).replace(/0$/,'')+'억'+(a.length>1?' ·'+a.length:'');var m=L.marker([a[0].lat,a[0].lon],{icon:L.divIcon({className:'',html:'<div class="mk'+(sel&&a.some(function(x){return x.id===sel})?' on':'')+'">'+lbl+'</div>',iconSize:null})}).addTo(grp);m.on('click',function(){pick(a[0].id,false,true)});b.push([a[0].lat,a[0].lon])});
+ if(b.length&&!draw.f){map.fitBounds(b,{padding:[40,40],maxZoom:15});}}
+function pick(id,fromCard,fromMap){sel=id;document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('hl',c.id==='c'+id)});var x=D.filter(function(y){return y.id===id})[0];draw.f=1;if(x&&!fromMap)map.panTo([x.lat,x.lon]);if(fromMap){var c=document.getElementById('c'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}
+ grp.clearLayers();var r=rows(),m2={};r.forEach(function(y){var k=y.lat+','+y.lon;(m2[k]=m2[k]||[]).push(y)});Object.keys(m2).forEach(function(k){var a=m2[k],lo=Math.min.apply(null,a.map(function(y){return y.price})),lbl=(lo/10000).toFixed(2).replace(/0$/,'')+'억'+(a.length>1?' ·'+a.length:'');var m=L.marker([a[0].lat,a[0].lon],{icon:L.divIcon({className:'',html:'<div class="mk'+(a.some(function(y){return y.id===id})?' on':'')+'">'+lbl+'</div>',iconSize:null})}).addTo(grp);m.on('click',function(){pick(a[0].id,false,true)})})}
+function hrt(id){if(fav[id])delete fav[id];else fav[id]=1;try{localStorage.setItem('fav:'+document.title,JSON.stringify(fav))}catch(e){}draw();if(sel)pick(sel,false)}
+document.getElementById('t0').onclick=function(){tab=0;ta()};document.getElementById('t1').onclick=function(){tab=1;ta()};document.getElementById('t2').onclick=function(){tab=2;ta()};
+function ta(){document.getElementById('t0').classList.toggle('on',tab===0);document.getElementById('t1').classList.toggle('on',tab===1);document.getElementById('t2').classList.toggle('on',tab===2);sel=null;draw.f=0;draw()}
+document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){area=b.dataset.a;document.querySelectorAll('[data-a]').forEach(function(c){c.classList.toggle('on',c===b)});draw.f=0;draw()}});
+document.getElementById('so').onchange=function(){sort=this.value;draw()};
+document.getElementById('fv').onclick=function(){favOnly=!favOnly;this.classList.toggle('on',favOnly);if(favOnly){tab=-1;['t0','t1','t2'].forEach(function(i){document.getElementById(i).classList.remove('on')});D.forEach(function(x){})}draw.f=0;draw()};
+var _rows=rows;rows=function(){var r=D.filter(function(x){return (favOnly?!!fav[x.id]:x.tab===tab)&&(area==='all'||x.side===area)});r.sort(function(a,b){return sort==='p'?a.price-b.price:sort==='q'?b.price-a.price:(b.area||0)-(a.area||0)});return r};
+document.getElementById('cp').onclick=function(){var r=D.filter(function(x){return fav[x.id]});if(!r.length){alert('먼저 마음에 드는 매물의 ♡ 관심을 눌러 주세요');return}var t='['+document.title+']\n'+r.map(function(x){return x.name+' · '+x.priceTxt+' · '+(x.floor||'')+' · '+(x.area?x.area+'㎡':'')+' · '+x.dong}).join('\n')+'\n\n문의: '+CN+' '+CT;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('관심 매물 '+r.length+'건을 복사했어요. 카톡에 붙여넣기 하세요')},function(){prompt('복사해서 쓰세요',t)})}else prompt('복사해서 쓰세요',t)};
+var li=null,lj=0;function lb(id,i){li=D.filter(function(x){return x.id===id})[0].photos;lj=i;lsh()}function lsh(){document.getElementById('lb').style.display='flex';document.getElementById('lbi').src=li[lj];document.getElementById('lbc').textContent=(lj+1)+' / '+li.length}function lbn(d){lj=(lj+d+li.length)%li.length;lsh()}function lbx(){document.getElementById('lb').style.display='none'}
+document.getElementById('lb').onclick=function(e){if(e.target===this)lbx()};document.addEventListener('keydown',function(e){if(document.getElementById('lb').style.display==='flex'){if(e.key==='Escape')lbx();if(e.key==='ArrowRight')lbn(1);if(e.key==='ArrowLeft')lbn(-1)}});
+draw();
+
+[1,2].forEach(function(i){if(!D.filter(function(x){return x.tab===i}).length)document.getElementById('t'+i).style.display='none'});</script></body></html>
