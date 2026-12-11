@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>일신동 추천 매물 (3룸 · 1억 5천~1억 8천)</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b769ebf36fbe34fb4da6f2045156a7c1"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f3f4f7;color:#1c1e24;-webkit-text-size-adjust:100%}
 header{background:#fff;padding:14px 18px 10px;border-bottom:1px solid #e3e5ea}
@@ -34,8 +34,14 @@ var D=[{"id":1,"tab":0,"vac":false,"status":"공실 여부 확인 중","dong":"�
 var tab=0,area='all',sort='p',favOnly=false,fav={},sel=null,mk={};try{fav=JSON.parse(localStorage.getItem('fav:'+document.title)||'{}')}catch(e){}
 function f(n){return n.toLocaleString('en-US')}
 function pyeong(a){return a?Math.round(a/3.3058*10)/10:0}
-var map=L.map('map',{zoomControl:true}).setView([37.4817,126.7429],15);
-L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=ko&x={x}&y={y}&z={z}&apistyle=s.t%3A2%7Cp.v%3Aoff%2Cs.t%3A4%7Cp.v%3Aoff',{subdomains:'0123',maxZoom:20,attribution:'Map data © Google'}).addTo(map);
+var L=(function(){var K=kakao.maps;function ll(a){return new K.LatLng(a[0],a[1])}
+function Layer(){var o=[];return {addTo:function(){return this},clearLayers:function(){o.forEach(function(x){x.setMap(null)});o=[]},_add:function(x){o.push(x)}}}
+return {map:function(id){var m=new K.Map(document.getElementById(id),{center:new K.LatLng(37.48,126.705),level:5});m.addControl(new K.ZoomControl(),K.ControlPosition.RIGHT);
+ return {setView:function(c,z){m.setCenter(ll(c));m.setLevel(Math.max(1,Math.min(14,19-z)));return this},panTo:function(c){m.panTo(ll(c))},fitBounds:function(b){var bb=new K.LatLngBounds();b.forEach(function(p){bb.extend(ll(p))});m.setBounds(bb,40,40,40,40);if(m.getLevel()<3)m.setLevel(3)},_m:m}},
+ tileLayer:function(){return {addTo:function(){}}},layerGroup:Layer,divIcon:function(o){return o},
+ marker:function(c,o){var el=document.createElement('div');el.innerHTML=o.icon.html;el.style.cursor='pointer';var co=new K.CustomOverlay({position:ll(c),content:el,yAnchor:0.5,xAnchor:0.5});var h=null;var r={addTo:function(g){co.setMap(window.map._m);g._add(co);return r},on:function(t,f){el.onclick=function(e){e.stopPropagation();f()};return r}};return r}}})();
+var map=L.map('map');map.setView([37.4817,126.7429],15);window.map=map;
+
 var grp=L.layerGroup().addTo(map);
 function rows(){var r=D.filter(function(x){return x.tab===tab&&(area==='all'||x.side===area)&&(!favOnly||fav[x.id])});
  r.sort(function(a,b){return sort==='p'?a.price-b.price:sort==='q'?b.price-a.price:(b.area||0)-(a.area||0)});return r}
